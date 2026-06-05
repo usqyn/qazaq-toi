@@ -1,0 +1,257 @@
+<!--
+  哈萨克族婚礼请柬 - 请柬信息卡片模板
+  核心功能：哈萨克文（RTL）与中文（LTR）双语切换
+  使用动态 class (lang-kz / lang-zh) 控制排版方向
+-->
+
+<!-- 页面容器：根据 currentLang 动态切换语言方向 class -->
+<view class="container {{currentLang === 'kz' ? 'lang-kz' : 'lang-zh'}} lang-transition">
+
+  <!-- ==================== 语言切换按钮 ==================== -->
+  <view class="lang-switch-bar">
+    <button class="lang-switch-btn" bindtap="switchLanguage">
+      <text class="lang-icon">{{currentLang === 'kz' ? '🇨🇳' : '🇰🇿'}}</text>
+      <text>{{currentLang === 'kz' ? '中文' : 'Qazaqsha'}}</text>
+    </button>
+  </view>
+
+  <!-- ==================== 请柬编辑卡片 ==================== -->
+  <view class="invitation-card">
+    <!-- 羊角纹装饰边框 -->
+    <view class="ornament-border"></view>
+    <!-- 四角装饰 -->
+    <view class="card-corner top-left"></view>
+    <view class="card-corner top-right"></view>
+    <view class="card-corner bottom-left"></view>
+    <view class="card-corner bottom-right"></view>
+
+    <!-- 卡片标题 -->
+    <view class="card-header">
+      <!-- 哈萨克文标题 -->
+      <view wx:if="{{currentLang === 'kz'}}" class="card-title">Qazaq Toi</view>
+      <!-- 中文标题 -->
+      <view wx:else class="card-title">哈萨克婚礼请柬</view>
+
+      <!-- 装饰分割线 -->
+      <view class="title-divider">
+        <view class="divider-line"></view>
+        <text class="divider-icon">✦</text>
+        <view class="divider-line"></view>
+      </view>
+
+      <!-- 副标题 -->
+      <view wx:if="{{currentLang === 'kz'}}" class="card-subtitle">Toi shaqyrý</view>
+      <view wx:else class="card-subtitle">婚礼邀请函</view>
+    </view>
+
+    <!-- ==================== 表单区域 ==================== -->
+    <view class="form-section">
+
+      <!-- 新郎名字 -->
+      <view class="form-row">
+        <text class="form-label">{{currentLang === 'kz' ? 'Jyýyldyqtyń aty' : '新郎名字'}}</text>
+        <input
+          class="form-input"
+          placeholder="{{currentLang === 'kz' ? 'Jyýyldyqtyń atyn engizý' : '请输入新郎名字'}}"
+          placeholder-class="form-input-placeholder"
+          value="{{groomName}}"
+          bindinput="onGroomNameInput"
+        />
+      </view>
+
+      <!-- 新娘名字 -->
+      <view class="form-row">
+        <text class="form-label">{{currentLang === 'kz' ? 'Kelinshektiń aty' : '新娘名字'}}</text>
+        <input
+          class="form-input"
+          placeholder="{{currentLang === 'kz' ? 'Kelinshektiń atyn engizý' : '请输入新娘名字'}}"
+          placeholder-class="form-input-placeholder"
+          value="{{brideName}}"
+          bindinput="onBrideNameInput"
+        />
+      </view>
+
+      <!-- 婚礼时间 -->
+      <view class="form-row">
+        <text class="form-label">{{currentLang === 'kz' ? 'Toi ýaqyty' : '婚礼时间'}}</text>
+        <!-- 使用 picker 组件选择日期和时间 -->
+        <picker
+          mode="date"
+          value="{{weddingDate}}"
+          start="{{today}}"
+          bindchange="onDateChange"
+        >
+          <view class="picker-view">
+            <text wx:if="{{weddingDate}}">{{weddingDate}}</text>
+            <text wx:else class="picker-placeholder">
+              {{currentLang === 'kz' ? 'Kúni engizý' : '请选择日期'}}
+            </text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 婚礼时间 - 时间选择 -->
+      <view class="form-row">
+        <text class="form-label">{{currentLang === 'kz' ? 'Sağat' : '婚礼时刻'}}</text>
+        <picker
+          mode="time"
+          value="{{weddingTime}}"
+          bindchange="onTimeChange"
+        >
+          <view class="picker-view">
+            <text wx:if="{{weddingTime}}">{{weddingTime}}</text>
+            <text wx:else class="picker-placeholder">
+              {{currentLang === 'kz' ? 'Sağat engizý' : '请选择时间'}}
+            </text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 婚礼地点 -->
+      <view class="form-row">
+        <text class="form-label">{{currentLang === 'kz' ? 'Toi orny' : '婚礼地点'}}</text>
+        <input
+          class="form-input"
+          placeholder="{{currentLang === 'kz' ? 'Toi orny engizý' : '请输入婚礼地点'}}"
+          placeholder-class="form-input-placeholder"
+          value="{{weddingLocation}}"
+          bindinput="onLocationInput"
+        />
+      </view>
+    </view>
+
+    <!-- ==================== 婚礼类型选择 ==================== -->
+    <view class="wedding-type-section">
+      <text class="section-label">{{currentLang === 'kz' ? 'Toi túri' : '婚礼类型'}}</text>
+      <view class="type-options">
+        <!-- 选项1：正宴 Toi -->
+        <view
+          class="type-option {{weddingType === 'toi' ? 'active' : ''}}"
+          bindtap="selectWeddingType"
+          data-type="toi"
+        >
+          {{currentLang === 'kz' ? 'Toi / 正宴' : 'Toi / 正宴'}}
+        </view>
+        <!-- 选项2：送亲宴 Kyz Uzatu -->
+        <view
+          class="type-option {{weddingType === 'kyz-uzatu' ? 'active' : ''}}"
+          bindtap="selectWeddingType"
+          data-type="kyz-uzatu"
+        >
+          {{currentLang === 'kz' ? 'Qyz Uzatu / 送亲宴' : 'Kyz Uzatu / 送亲宴'}}
+        </view>
+        <!-- 选项3：割礼宴 Sunnet Toi -->
+        <view
+          class="type-option {{weddingType === 'sunnet-toi' ? 'active' : ''}}"
+          bindtap="selectWeddingType"
+          data-type="sunnet-toi"
+        >
+          {{currentLang === 'kz' ? 'Sýnnet Toi / 割礼宴' : 'Sunnet Toi / 割礼宴'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 装饰分割 -->
+    <view class="koshkar-pattern">
+      <view class="pattern-line"></view>
+    </view>
+
+    <!-- ==================== 操作按钮 ==================== -->
+    <view class="btn-group">
+      <!-- 预览按钮 -->
+      <button class="btn-primary" bindtap="previewInvitation">
+        {{currentLang === 'kz' ? 'Aldyn alá qaraý' : '预览请柬'}}
+      </button>
+      <!-- 保存按钮 -->
+      <button class="btn-secondary" bindtap="saveInvitation">
+        {{currentLang === 'kz' ? 'Saqtaý' : '保存请柬'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- ==================== 请柬预览卡片 ==================== -->
+  <view wx:if="{{showPreview}}" class="preview-card">
+    <!-- 预览标题 -->
+    <view class="preview-header">
+      <view class="flower-ornament">❀</view>
+      <view class="preview-title">
+        {{currentLang === 'kz' ? 'TOI SHAQYRÝ' : '婚礼邀请函'}}
+      </view>
+      <!-- 婚礼类型标签 -->
+      <view class="preview-type-badge">
+        {{weddingTypeLabel}}
+      </view>
+      <view class="flower-ornament">❀</view>
+    </view>
+
+    <!-- 装饰分割线 -->
+    <view class="koshkar-pattern">
+      <view class="pattern-line"></view>
+    </view>
+
+    <!-- 新郎新娘信息 -->
+    <view class="preview-info-row">
+      <text class="preview-info-label">
+        {{currentLang === 'kz' ? 'Jyýyldyq' : '新郎'}}
+      </text>
+      <text class="preview-info-value">{{groomName || '—'}}</text>
+    </view>
+
+    <!-- 哈萨克文模式下的 "与" 连接词 -->
+    <view class="preview-info-row" style="justify-content: center;">
+      <text class="preview-info-value" style="color: var(--color-gold); font-size: var(--font-size-xl);">
+        {{currentLang === 'kz' ? 'men' : '与'}}
+      </text>
+    </view>
+
+    <view class="preview-info-row">
+      <text class="preview-info-label">
+        {{currentLang === 'kz' ? 'Kelinshek' : '新娘'}}
+      </text>
+      <text class="preview-info-value">{{brideName || '—'}}</text>
+    </view>
+
+    <!-- 装饰分割线 -->
+    <view class="koshkar-pattern">
+      <view class="pattern-line"></view>
+    </view>
+
+    <!-- 婚礼时间 -->
+    <view class="preview-info-row">
+      <text class="preview-info-label">
+        {{currentLang === 'kz' ? 'Toi ýaqyty' : '婚礼时间'}}
+      </text>
+      <text class="preview-info-value">{{weddingDate || '—'}} {{weddingTime || ''}}</text>
+    </view>
+
+    <!-- 婚礼地点 -->
+    <view class="preview-info-row">
+      <text class="preview-info-label">
+        {{currentLang === 'kz' ? 'Toi orny' : '婚礼地点'}}
+      </text>
+      <text class="preview-info-value">{{weddingLocation || '—'}}</text>
+    </view>
+
+    <!-- 装饰分割线 -->
+    <view class="koshkar-pattern">
+      <view class="pattern-line"></view>
+    </view>
+
+    <!-- 邀请语 -->
+    <view style="text-align: center; position: relative; z-index: 2; margin-top: var(--spacing-md);">
+      <text wx:if="{{currentLang === 'kz'}}" style="font-size: var(--font-size-md); color: var(--color-text-secondary); line-height: 1.8;">
+        Sizdi biyzhetýge shaqyrý
+      </text>
+      <text wx:else style="font-size: var(--font-size-md); color: var(--color-text-secondary); line-height: 1.8;">
+        诚挚邀请您出席婚礼
+      </text>
+    </view>
+
+    <!-- 底部花朵装饰 -->
+    <view class="flower-ornament" style="margin-top: var(--spacing-lg);">❀ ❀ ❀</view>
+  </view>
+
+  <!-- ==================== Toast 提示 ==================== -->
+  <view class="toast {{showToast ? 'show' : ''}}">{{toastMessage}}</view>
+
+</view>

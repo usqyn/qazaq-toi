@@ -1,0 +1,668 @@
+/**
+ * 哈萨克族婚礼请柬 - 双语样式文件
+ * 核心功能：哈萨克文（RTL）与中文（LTR）的双语切换排版
+ * 配色方案：turquoise(#40E0D0)、emerald green(#2E8B57)、gold(#D4AF37)、white
+ */
+
+/* ==================== 基础变量 ==================== */
+page {
+  /* 哈萨克族传统配色变量 */
+  --color-turquoise: #40E0D0;
+  --color-emerald: #2E8B57;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F0D878;
+  --color-white: #FFFFFF;
+  --color-cream: #FFF8E7;
+  --color-dark: #2C1810;
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-border: #E0D5C0;
+
+  /* 间距变量 */
+  --spacing-xs: 10rpx;
+  --spacing-sm: 20rpx;
+  --spacing-md: 30rpx;
+  --spacing-lg: 40rpx;
+  --spacing-xl: 60rpx;
+
+  /* 字体变量 */
+  --font-size-xs: 22rpx;
+  --font-size-sm: 26rpx;
+  --font-size-md: 30rpx;
+  --font-size-lg: 36rpx;
+  --font-size-xl: 44rpx;
+  --font-size-title: 52rpx;
+
+  /* 圆角变量 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+
+  /* 阴影 */
+  --shadow-card: 0 8rpx 32rpx rgba(46, 139, 87, 0.15);
+  --shadow-button: 0 4rpx 16rpx rgba(46, 139, 87, 0.3);
+
+  /* 页面基础样式 */
+  background-color: var(--color-cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+/* ==================== 语言方向控制 ==================== */
+
+/**
+ * 哈萨克文模式：从右向左（RTL）
+ * 关键点：direction: rtl 会让块级元素从右侧开始排列
+ * text-align: right 确保文本右对齐
+ */
+.lang-kz {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Traditional Arabic', serif;
+}
+
+/**
+ * 中文模式：从左向右（LTR）
+ * 标准的中文排版方向
+ */
+.lang-zh {
+  direction: ltr;
+  text-align: left;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* ==================== 页面容器 ==================== */
+
+.container {
+  padding: var(--spacing-lg);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ==================== 语言切换按钮区域 ==================== */
+
+.lang-switch-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.lang-switch-btn {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 40rpx;
+  background: linear-gradient(135deg, var(--color-emerald), var(--color-turquoise));
+  color: var(--color-white);
+  border: none;
+  border-radius: 50rpx;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  box-shadow: var(--shadow-button);
+  transition: all 0.3s ease;
+}
+
+.lang-switch-btn:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+.lang-switch-btn .lang-icon {
+  font-size: var(--font-size-lg);
+}
+
+/* ==================== 请柬卡片样式 ==================== */
+
+/**
+ * 请柬卡片 - 主容器
+ * 使用羊角纹装饰边框效果
+ */
+.invitation-card {
+  position: relative;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* 羊角纹装饰边框 - 外层 */
+.invitation-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-lg);
+  border: 6rpx solid var(--color-gold);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 羊角纹装饰边框 - 内层虚线 */
+.invitation-card::after {
+  content: '';
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  right: 12rpx;
+  bottom: 12rpx;
+  border-radius: calc(var(--radius-lg) - 6rpx);
+  border: 2rpx dashed var(--color-gold-light);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 羊角纹装饰角标 - 四个角 */
+.card-corner {
+  position: absolute;
+  width: 60rpx;
+  height: 60rpx;
+  z-index: 2;
+}
+
+.card-corner::before,
+.card-corner::after {
+  content: '';
+  position: absolute;
+  background: var(--color-gold);
+  border-radius: 4rpx;
+}
+
+/* 左上角 */
+.card-corner.top-left { top: 18rpx; left: 18rpx; }
+.card-corner.top-left::before { width: 40rpx; height: 4rpx; top: 0; left: 0; }
+.card-corner.top-left::after { width: 4rpx; height: 40rpx; top: 0; left: 0; }
+
+/* 右上角 */
+.card-corner.top-right { top: 18rpx; right: 18rpx; }
+.card-corner.top-right::before { width: 40rpx; height: 4rpx; top: 0; right: 0; }
+.card-corner.top-right::after { width: 4rpx; height: 40rpx; top: 0; right: 0; }
+
+/* 左下角 */
+.card-corner.bottom-left { bottom: 18rpx; left: 18rpx; }
+.card-corner.bottom-left::before { width: 40rpx; height: 4rpx; bottom: 0; left: 0; }
+.card-corner.bottom-left::after { width: 4rpx; height: 40rpx; bottom: 0; left: 0; }
+
+/* 右下角 */
+.card-corner.bottom-right { bottom: 18rpx; right: 18rpx; }
+.card-corner.bottom-right::before { width: 40rpx; height: 4rpx; bottom: 0; right: 0; }
+.card-corner.bottom-right::after { width: 4rpx; height: 40rpx; bottom: 0; right: 0; }
+
+/* 羊角纹装饰图案 */
+.ornament-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent, transparent 18rpx, var(--color-gold) 18rpx, var(--color-gold) 20rpx, transparent 20rpx, transparent 38rpx, var(--color-turquoise) 38rpx, var(--color-turquoise) 40rpx) top / 100% 4rpx no-repeat,
+    repeating-linear-gradient(90deg, transparent, transparent 18rpx, var(--color-gold) 18rpx, var(--color-gold) 20rpx, transparent 20rpx, transparent 38rpx, var(--color-turquoise) 38rpx, var(--color-turquoise) 40rpx) bottom / 100% 4rpx no-repeat,
+    repeating-linear-gradient(0deg, transparent, transparent 18rpx, var(--color-gold) 18rpx, var(--color-gold) 20rpx, transparent 20rpx, transparent 38rpx, var(--color-turquoise) 38rpx, var(--color-turquoise) 40rpx) left / 4rpx 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent, transparent 18rpx, var(--color-gold) 18rpx, var(--color-gold) 20rpx, transparent 20rpx, transparent 38rpx, var(--color-turquoise) 38rpx, var(--color-turquoise) 40rpx) right / 4rpx 100% no-repeat;
+}
+
+/* ==================== 卡片标题区域 ==================== */
+
+.card-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  z-index: 3;
+}
+
+.card-title {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  color: var(--color-emerald);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: 4rpx;
+}
+
+.card-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  letter-spacing: 2rpx;
+}
+
+.title-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--spacing-md) 0;
+  gap: 16rpx;
+}
+
+.title-divider .divider-line {
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+}
+
+.title-divider .divider-icon {
+  color: var(--color-gold);
+  font-size: var(--font-size-lg);
+}
+
+/* ==================== 表单区域 ==================== */
+
+.form-section {
+  position: relative;
+  z-index: 3;
+}
+
+/**
+ * 表单行 - 双语适配
+ * RTL模式下：label在右，input在左
+ * LTR模式下：label在左，input在右
+ */
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  padding: 0 var(--spacing-xs);
+}
+
+.lang-kz .form-row {
+  flex-direction: row-reverse;
+}
+
+.lang-zh .form-row {
+  flex-direction: row;
+}
+
+.form-label {
+  font-size: var(--font-size-md);
+  color: var(--color-emerald);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 160rpx;
+  flex-shrink: 0;
+}
+
+.lang-kz .form-label {
+  text-align: right;
+  padding-left: var(--spacing-sm);
+}
+
+.lang-zh .form-label {
+  text-align: left;
+  padding-right: var(--spacing-sm);
+}
+
+/**
+ * 表单输入框 - 双语适配
+ */
+.form-input {
+  flex: 1;
+  height: 80rpx;
+  border: 2rpx solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--spacing-md);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  background: var(--color-cream);
+  transition: border-color 0.3s ease;
+}
+
+.lang-kz .form-input {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', serif;
+}
+
+.lang-zh .form-input {
+  direction: ltr;
+  text-align: left;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.form-input:focus,
+.form-input.input-focus {
+  border-color: var(--color-turquoise);
+  box-shadow: 0 0 0 4rpx rgba(64, 224, 208, 0.15);
+}
+
+.form-input-placeholder {
+  color: #BBBBBB;
+}
+
+/* ==================== 婚礼类型选择 ==================== */
+
+.wedding-type-section {
+  position: relative;
+  z-index: 3;
+  margin-top: var(--spacing-md);
+}
+
+.section-label {
+  font-size: var(--font-size-md);
+  color: var(--color-emerald);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.lang-kz .section-label {
+  text-align: right;
+}
+
+.lang-zh .section-label {
+  text-align: left;
+}
+
+/**
+ * 婚礼类型选项
+ */
+.type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.lang-kz .type-options {
+  flex-direction: row-reverse;
+}
+
+.type-option {
+  padding: 16rpx 32rpx;
+  border: 2rpx solid var(--color-border);
+  border-radius: 50rpx;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-white);
+  transition: all 0.3s ease;
+}
+
+.type-option.active {
+  border-color: var(--color-turquoise);
+  background: linear-gradient(135deg, rgba(64, 224, 208, 0.1), rgba(46, 139, 87, 0.1));
+  color: var(--color-emerald);
+  font-weight: 600;
+  box-shadow: 0 2rpx 12rpx rgba(64, 224, 208, 0.2);
+}
+
+.type-option:active {
+  transform: scale(0.96);
+}
+
+/* ==================== 按钮样式 ==================== */
+
+.btn-group {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  position: relative;
+  z-index: 3;
+}
+
+.lang-kz .btn-group {
+  flex-direction: row-reverse;
+}
+
+.btn-primary {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-emerald), var(--color-turquoise));
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  box-shadow: var(--shadow-button);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  color: var(--color-emerald);
+  border: 2rpx solid var(--color-emerald);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+  background: rgba(46, 139, 87, 0.05);
+}
+
+/* ==================== 预览卡片样式 ==================== */
+
+.preview-card {
+  position: relative;
+  background: linear-gradient(145deg, var(--color-white), var(--color-cream));
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.preview-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 4rpx solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+.preview-card::after {
+  content: '';
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+  right: 10rpx;
+  bottom: 10rpx;
+  border: 2rpx solid var(--color-turquoise);
+  border-radius: calc(var(--radius-lg) - 4rpx);
+  pointer-events: none;
+}
+
+.preview-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.preview-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-emerald);
+  margin-bottom: var(--spacing-xs);
+}
+
+.preview-type-badge {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+  color: var(--color-dark);
+  border-radius: 50rpx;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.preview-info-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(64, 224, 208, 0.05);
+  border-radius: var(--radius-sm);
+  position: relative;
+  z-index: 2;
+}
+
+.lang-kz .preview-info-row {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.lang-zh .preview-info-row {
+  flex-direction: row;
+  text-align: left;
+}
+
+.preview-info-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  min-width: 160rpx;
+  flex-shrink: 0;
+}
+
+.preview-info-value {
+  font-size: var(--font-size-lg);
+  color: var(--color-dark);
+  font-weight: 600;
+  flex: 1;
+}
+
+/* ==================== 装饰元素 ==================== */
+
+.koshkar-pattern {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: var(--spacing-md) 0;
+  position: relative;
+  z-index: 2;
+}
+
+.koshkar-pattern .pattern-line {
+  width: 100%;
+  height: 6rpx;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-gold) 0rpx,
+    var(--color-gold) 20rpx,
+    transparent 20rpx,
+    transparent 30rpx,
+    var(--color-turquoise) 30rpx,
+    var(--color-turquoise) 50rpx,
+    transparent 50rpx,
+    transparent 60rpx
+  );
+  border-radius: 3rpx;
+}
+
+.flower-ornament {
+  text-align: center;
+  font-size: 48rpx;
+  margin: var(--spacing-sm) 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==================== Toast 提示 ==================== */
+
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--color-white);
+  padding: 20rpx 48rpx;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ==================== 响应式适配 ==================== */
+
+@media screen and (max-width: 375px) {
+  page {
+    --font-size-xs: 20rpx;
+    --font-size-sm: 24rpx;
+    --font-size-md: 28rpx;
+    --font-size-lg: 32rpx;
+    --font-size-xl: 40rpx;
+    --font-size-title: 46rpx;
+    --spacing-lg: 30rpx;
+    --spacing-xl: 40rpx;
+  }
+}
+
+@media screen and (min-width: 414px) {
+  .container {
+    max-width: 750rpx;
+    margin: 0 auto;
+  }
+}
+
+/* ==================== 日期选择器适配 ==================== */
+
+.picker-view {
+  flex: 1;
+  height: 80rpx;
+  border: 2rpx solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--spacing-md);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  background: var(--color-cream);
+  display: flex;
+  align-items: center;
+  transition: border-color 0.3s ease;
+}
+
+.lang-kz .picker-view {
+  direction: rtl;
+  text-align: right;
+  justify-content: flex-end;
+}
+
+.lang-zh .picker-view {
+  direction: ltr;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.picker-placeholder {
+  color: #BBBBBB;
+}
+
+/* ==================== 隐藏工具类 ==================== */
+
+.hidden {
+  display: none;
+}

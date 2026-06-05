@@ -1,0 +1,15 @@
+/**app.wxss**/
+page {
+  --color-turquoise: #40E0D0;
+  --color-emerald: #2E8B57;
+  --color-gold: #D4AF37;
+  --color-white: #FFFFFF;
+  --color-cream: #FFF8E7;
+  --color-dark: #2C1810;
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-border: #E0D5C0;
+  background-color: var(--color-cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+}

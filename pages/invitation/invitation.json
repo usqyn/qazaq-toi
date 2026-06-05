@@ -1,0 +1,9 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "Qazaq Toi / 哈萨克婚礼请柬",
+  "navigationBarBackgroundColor": "#2E8B57",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#FFF8E7",
+  "enablePullDownRefresh": false,
+  "componentGenerics": {}
+}

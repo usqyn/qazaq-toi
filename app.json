@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/invitation/invitation"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2E8B57",
+    "navigationBarTitleText": "Qazaq Toi",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8E7"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#2E8B57",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/invitation/invitation",
+        "text": "请柬",
+        "iconPath": "assets/icons/invitation.png",
+        "selectedIconPath": "assets/icons/invitation-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
